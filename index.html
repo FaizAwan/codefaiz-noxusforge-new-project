@@ -3,123 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CodeFaiz Starter</title>
-  <meta name="description" content="A simple, responsive starter landing page.">
+  <title>NexusForge | Royal Crown Cup Esports Arena</title>
+  <meta name="description" content="NexusForge: curated PC and console titles, US $50,000 USD cash-prize tournaments on 128-tick North America servers.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="navbar">
+  <div class="announce-bar" role="region" aria-label="Tournament announcement">
+    <span class="pulse-dot"></span>
+    <p>US Royal Crown Cup finals are live on NA 128-tick servers. The $50,000 USD prize pool concludes this weekend (EST/PST).</p>
+    <a href="#tournaments" class="announce-link">View Schedule</a>
+  </div>
+
+  <header class="navbar" id="top">
     <div class="container nav-inner">
-      <a href="index.html" class="logo">CodeFaiz</a>
+      <a href="index.html" class="logo"><span class="logo-mark">N</span>NexusForge</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="navLinks">
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn-small">Get Started</a>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#news">News</a>
+        <a href="admin.html" class="nav-muted">Admin</a>
+        <a href="signin.html" class="btn btn-small">Sign In</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <h1>Build something <span class="accent">amazing</span> today</h1>
-        <p class="hero-text">
-          A clean, responsive starter site you can customize in minutes.
-          Edit the HTML, tweak the CSS, and make it yours.
-        </p>
-        <div class="hero-actions">
-          <a href="#features" class="btn btn-primary">Explore Features</a>
-          <a href="#contact" class="btn btn-outline">Contact Us</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section">
-      <div class="container">
-        <h2 class="section-title">Features</h2>
-        <p class="section-sub">Everything you need to get a project off the ground.</p>
-        <div class="cards" id="featureCards">
-          <article class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Fast by Default</h3>
-            <p>Lightweight HTML, CSS and JavaScript with no heavy frameworks to slow you down.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">📱</div>
-            <h3>Fully Responsive</h3>
-            <p>Looks great on phones, tablets and desktops thanks to flexible grid layouts.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🎨</div>
-            <h3>Easy to Customize</h3>
-            <p>All colors live in CSS variables, so a single change can restyle the whole site.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section section-alt">
-      <div class="container about">
-        <div>
-          <h2 class="section-title left">About this starter</h2>
-          <p>
-            This page is a foundation. The structure is simple: one stylesheet,
-            one script, and semantic HTML sections you can reorder or replace.
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Competitive Play · North America</span>
+          <h1>Command the <span class="accent">Royal Arena</span> of Competitive Play</h1>
+          <p class="hero-text">
+            Play curated PC &amp; console titles, compete in US $50,000 USD cash-prize brackets on
+            128-tick North America servers, and climb the national leaderboard.
           </p>
-          <ul class="checklist">
-            <li>Sticky navigation with a mobile menu</li>
-            <li>Smooth scrolling between sections</li>
-            <li>Form validation with saved submissions</li>
-          </ul>
+          <div class="hero-actions">
+            <a href="#games" class="btn btn-primary">Explore Games</a>
+            <a href="#tournaments" class="btn btn-outline">Join a Bracket</a>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat">
-            <span class="stat-num" data-count="100">0</span>
-            <span class="stat-label">Lines of clean code</span>
+
+        <!-- CSS 3D citadel showcase -->
+        <div class="showcase">
+          <div class="showcase-stage" id="stage">
+            <div class="citadel" id="citadel">
+              <div class="crown-altar" id="crownAltar">
+                <span class="altar-core"></span>
+                <span class="altar-ring r1"></span>
+                <span class="altar-ring r2"></span>
+              </div>
+              <button class="totem totem-obsidian" data-material="obsidian" aria-label="Obsidian totem">
+                <span class="totem-label">Obsidian</span>
+              </button>
+              <button class="totem totem-titanium" data-material="titanium" aria-label="Titanium totem">
+                <span class="totem-label">Titanium</span>
+              </button>
+              <button class="totem totem-amethyst" data-material="amethyst" aria-label="Amethyst totem">
+                <span class="totem-label">Amethyst</span>
+              </button>
+            </div>
           </div>
-          <div class="stat">
-            <span class="stat-num" data-count="3">0</span>
-            <span class="stat-label">Core files</span>
+          <p class="showcase-hint">Drag to orbit &middot; Click any totem to change its material</p>
+          <div class="showcase-controls">
+            <label class="toggle"><input type="checkbox" id="explodeToggle"> Explode</label>
+            <label class="toggle"><input type="checkbox" id="spinToggle" checked> Orbit On</label>
+            <span class="material-readout" id="materialReadout">Royal Eclipse</span>
           </div>
+        </div>
+      </div>
+
+      <!-- Rotating CMS banner -->
+      <div class="container">
+        <div class="slider" id="slider" aria-live="polite">
+          <article class="slide active">
+            <div>
+              <span class="slide-tag">US Winter Championship</span>
+              <h3>NA Live Bracket Open</h3>
+              <p>Register your squad for 128-tick North America servers.</p>
+            </div>
+            <a href="#tournaments" class="btn btn-small">Downloads</a>
+          </article>
+          <article class="slide">
+            <div>
+              <span class="slide-tag">Royal Crown Cup</span>
+              <h3>Finals this weekend</h3>
+              <p>The US $50,000 USD prize pool concludes EST/PST.</p>
+            </div>
+            <a href="#tournaments" class="btn btn-small">View Schedule</a>
+          </article>
+          <div class="slider-dots" id="sliderDots"></div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container narrow">
-        <h2 class="section-title">Get in touch</h2>
-        <p class="section-sub">Send us a message and we will get back to you.</p>
-        <form id="contactForm" class="contact-form" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name">
-            <small class="error" data-for="name"></small>
+    <!-- STATS -->
+    <section class="stats" aria-label="Key figures">
+      <div class="container stats-grid">
+        <div class="stat">
+          <span class="stat-num" data-count="109250" data-prefix="$">0</span>
+          <span class="stat-label">Active US Prize Pool (USD)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="75000" data-prefix="$">0</span>
+          <span class="stat-label">Curated PC &amp; Console Titles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="5" data-suffix=" Titles">0</span>
+          <span class="stat-label">Featured Sovereign Releases</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="128" data-suffix=" Hz">0</span>
+          <span class="stat-label">US East / West Tick Rate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title left">Featured Sovereign Releases</h2>
+            <p class="section-sub left">Open any title to inspect its interactive 3D artifact cartridge and system specs.</p>
           </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com">
-            <small class="error" data-for="email"></small>
+          <div class="filters" id="gameFilters" role="group" aria-label="Filter games by genre">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="RPG">RPG</button>
+            <button class="chip" data-filter="FPS">FPS</button>
+            <button class="chip" data-filter="Action">Action</button>
           </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="How can we help?"></textarea>
-            <small class="error" data-for="message"></small>
+        </div>
+        <div class="game-grid" id="gameGrid"></div>
+      </div>
+    </section>
+
+    <!-- TOURNAMENTS -->
+    <section id="tournaments" class="section section-alt">
+      <div class="container tourney">
+        <div class="tourney-copy">
+          <span class="eyebrow">Live Bracket</span>
+          <h2 class="section-title left">NexusForge Royal Crown Cup</h2>
+          <p class="section-sub left">
+            Standard 5v5 competitive ruleset. 128-tick tournament servers, anti-cheat client mandatory,
+            10-minute forfeit grace period.
+          </p>
+          <div class="tourney-meta">
+            <div><span class="meta-label">Prize Pool</span><strong>$50,000</strong></div>
+            <div><span class="meta-label">Entry Fee</span><strong>Free</strong></div>
+            <div><span class="meta-label">Squads</span><strong>4/16</strong></div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-          <p class="form-status" id="formStatus" role="status"></p>
-        </form>
+          <a href="#tournaments" class="btn btn-primary">Open Live Brackets</a>
+        </div>
+        <div class="tourney-card">
+          <div class="tourney-status"><span class="pulse-dot"></span> Live</div>
+          <h3>Eclipse Protocol</h3>
+          <p>Official tournament title for the Royal Crown Cup on PC &amp; PS5.</p>
+          <div class="progress">
+            <div class="progress-bar" id="squadBar"></div>
+          </div>
+          <p class="progress-text"><span id="squadCount">4</span> of 16 squads registered</p>
+          <button class="btn btn-outline btn-block" id="joinBtn">Join Bracket</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title left">Esports Chronicles &amp; Patch Notes</h2>
+            <p class="section-sub left">Tournament recaps, competitive balance updates, and editorial reviews.</p>
+          </div>
+          <a href="#news" class="btn btn-outline">Read All Dispatches</a>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> CodeFaiz Studio. All rights reserved.</p>
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo light"><span class="logo-mark">N</span>NexusForge</a>
+        <p class="footer-note">
+          &copy; <span id="year"></span> NexusForge. United States Competitive Esports &amp; 3D Gaming Arena.
+          US East / West Servers (USD).
+        </p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#games">Games</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#news">News</a>
+        <a href="sitemap.html">Sitemap</a>
+      </nav>
+      <nav class="footer-links" aria-label="Social">
+        <a href="#">Discord</a>
+        <a href="#">Twitch</a>
+        <a href="#">X</a>
+        <a href="#">YouTube</a>
+      </nav>
     </div>
   </footer>
 
