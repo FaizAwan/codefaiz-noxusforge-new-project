@@ -1,2 +1,5 @@
-# codefaiz-noxusforge-new-project
-New project by S Shazia
+# New project
+
+Built by **S Shazia** with CodeFaiz Studio.
+
+Live website: https://codefaiz.smartestdeveloper.tech/noxusforge/new-project/
