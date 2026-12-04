@@ -1,0 +1,399 @@
+/* ==========================================================
+   NexusForge - Admin Panel Styles
+   Builds on css/style.css (loaded first in admin.html).
+   ========================================================== */
+
+:root {
+  --admin-bg: #0b0a14;
+  --admin-panel: #13101f;
+  --admin-panel-2: #1a1630;
+  --admin-border: #2a2444;
+  --admin-text: #f3f1ff;
+  --admin-muted: #a6a0c4;
+}
+
+.admin-body {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  min-height: 100vh;
+}
+
+.admin-body a { color: #c4b5fd; }
+.admin-body a:hover { color: #22d3ee; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Login ---------- */
+.admin-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.25), transparent 40%),
+    var(--admin-bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.login-card h1 {
+  font-size: 1.6rem;
+  margin: 22px 0 6px;
+}
+
+.login-sub {
+  color: var(--admin-muted);
+  font-size: 0.93rem;
+  margin-bottom: 22px;
+}
+
+.login-hint {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: var(--admin-muted);
+  text-align: center;
+}
+
+.login-hint code {
+  background: var(--admin-panel-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: #22d3ee;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.admin-body .field label { color: var(--admin-text); }
+
+.admin-body .field input,
+.admin-body .field textarea,
+.admin-body .field select {
+  width: 100%;
+  padding: 11px 13px;
+  background: var(--admin-panel-2);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  color: var(--admin-text);
+  font: inherit;
+}
+
+.admin-body .field input:focus,
+.admin-body .field textarea:focus,
+.admin-body .field select:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.admin-body .field.invalid input,
+.admin-body .field.invalid textarea,
+.admin-body .field.invalid select {
+  border-color: var(--danger);
+}
+
+.admin-body .error { color: #f87171; }
+
+.admin-body .btn-outline {
+  border-color: #8b5cf6;
+  color: #d8c9ff;
+}
+
+.admin-body .btn-outline:hover {
+  background: #8b5cf6;
+  color: #fff;
+}
+
+/* ---------- Dashboard layout ---------- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #08070f;
+  border-right: 1px solid var(--admin-border);
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo.light {
+  color: var(--admin-text);
+}
+
+.logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  color: #fff;
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-link {
+  text-align: left;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--admin-muted);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.side-link:hover {
+  background: var(--admin-panel);
+  color: var(--admin-text);
+}
+
+.side-link.active {
+  background: #8b5cf6;
+  color: #fff;
+}
+
+.logout-btn {
+  margin-top: auto;
+}
+
+.admin-main {
+  padding: 28px 36px 60px;
+  overflow-x: hidden;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.admin-topbar h1 {
+  font-size: 1.8rem;
+}
+
+.admin-sub {
+  color: var(--admin-muted);
+  font-size: 0.93rem;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  display: none;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panel.active {
+  display: flex;
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-box {
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.card-box h2 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+/* ---------- KPIs ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.kpi {
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--admin-muted);
+}
+
+.kpi strong {
+  font-size: 1.7rem;
+  color: #22d3ee;
+}
+
+/* ---------- Forms ---------- */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.admin-form .btn {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.admin-body .form-status {
+  margin-top: 12px;
+  font-weight: 600;
+  min-height: 1.3em;
+  text-align: left;
+}
+
+.admin-body .form-status.ok { color: #34d399; }
+.admin-body .form-status.fail { color: #f87171; }
+
+/* ---------- Table / list ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-table th {
+  color: var(--admin-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-table td:last-child {
+  text-align: right;
+}
+
+.del-btn {
+  background: transparent;
+  border: 1px solid #7f1d1d;
+  color: #fca5a5;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.del-btn:hover {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+.activity {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity li {
+  padding: 12px 14px;
+  background: var(--admin-panel-2);
+  border-radius: 10px;
+  font-size: 0.93rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.activity time {
+  color: var(--admin-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .logout-btn {
+    margin-top: 0;
+    width: auto;
+  }
+
+  .admin-main {
+    padding: 22px 18px 50px;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusForge Admin | Control Panel</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginView" class="admin-login">
+    <div class="login-card">
+      <a href="index.html" class="logo"><span class="logo-mark">N</span>NexusForge</a>
+      <h1>Admin Sign In</h1>
+      <p class="login-sub">Restricted area. Enter your administrator credentials.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" autocomplete="username" placeholder="admin">
+          <small class="error" data-for="adminUser"></small>
+        </div>
+        <div class="field">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" autocomplete="current-password" placeholder="••••••••">
+          <small class="error" data-for="adminPass"></small>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <p class="form-status" id="loginStatus" role="status"></p>
+      </form>
+      <p class="login-hint">Demo login: <code>admin</code> / <code>admin123</code></p>
+      <a href="index.html" class="back-link">&larr; Back to website</a>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardView" class="dashboard" hidden>
+    <aside class="sidebar">
+      <a href="index.html" class="logo light"><span class="logo-mark">N</span>NexusForge</a>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="side-link active" data-panel="overview">Overview</button>
+        <button class="side-link" data-panel="games">Games</button>
+        <button class="side-link" data-panel="news">News</button>
+        <button class="side-link" data-panel="tournament">Tournament</button>
+      </nav>
+      <button class="btn btn-outline btn-block logout-btn" id="logoutBtn">Sign Out</button>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 id="panelTitle">Overview</h1>
+          <p class="admin-sub">Welcome back, <span id="whoAmI">admin</span>.</p>
+        </div>
+        <a href="index.html" class="btn btn-small">View Site</a>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="panel active" id="panel-overview">
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-label">Games</span><strong id="kpiGames">0</strong></div>
+          <div class="kpi"><span class="kpi-label">News Posts</span><strong id="kpiNews">0</strong></div>
+          <div class="kpi"><span class="kpi-label">Prize Pool (USD)</span><strong id="kpiPrize">$0</strong></div>
+          <div class="kpi"><span class="kpi-label">Squads Registered</span><strong id="kpiSquads">0 / 16</strong></div>
+        </div>
+        <div class="card-box">
+          <h2>Recent Activity</h2>
+          <ul class="activity" id="activityList"></ul>
+        </div>
+      </section>
+
+      <!-- GAMES -->
+      <section class="panel" id="panel-games">
+        <div class="card-box">
+          <h2>Add a Game</h2>
+          <form id="gameForm" class="admin-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="gTitle">Title</label>
+                <input type="text" id="gTitle" placeholder="Game title">
+                <small class="error" data-for="gTitle"></small>
+              </div>
+              <div class="field">
+                <label for="gGenre">Genre</label>
+                <select id="gGenre">
+                  <option>RPG</option>
+                  <option>FPS</option>
+                  <option>Action</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="gPlatforms">Platforms</label>
+                <input type="text" id="gPlatforms" placeholder="PC / PS5">
+                <small class="error" data-for="gPlatforms"></small>
+              </div>
+              <div class="field">
+                <label for="gPrice">Price</label>
+                <input type="text" id="gPrice" placeholder="$39.99 or Free to Play">
+                <small class="error" data-for="gPrice"></small>
+              </div>
+            </div>
+            <div class="field">
+              <label for="gDesc">Description</label>
+              <textarea id="gDesc" rows="3" placeholder="Short description"></textarea>
+              <small class="error" data-for="gDesc"></small>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Game</button>
+            <p class="form-status" id="gameStatus" role="status"></p>
+          </form>
+        </div>
+        <div class="card-box">
+          <h2>All Games</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Title</th><th>Genre</th><th>Platforms</th><th>Price</th><th></th></tr>
+              </thead>
+              <tbody id="gameRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="panel" id="panel-news">
+        <div class="card-box">
+          <h2>Publish a Dispatch</h2>
+          <form id="newsForm" class="admin-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="nTitle">Headline</label>
+                <input type="text" id="nTitle" placeholder="Article headline">
+                <small class="error" data-for="nTitle"></small>
+              </div>
+              <div class="field">
+                <label for="nCat">Category</label>
+                <select id="nCat">
+                  <option>Esports</option>
+                  <option>Patch Notes</option>
+                  <option>Review</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="nBody">Summary</label>
+              <textarea id="nBody" rows="4" placeholder="Write a short summary"></textarea>
+              <small class="error" data-for="nBody"></small>
+            </div>
+            <button type="submit" class="btn btn-primary">Publish</button>
+            <p class="form-status" id="newsStatus" role="status"></p>
+          </form>
+        </div>
+        <div class="card-box">
+          <h2>Published Posts</h2>
+          <ul class="activity" id="newsList"></ul>
+        </div>
+      </section>
+
+      <!-- TOURNAMENT -->
+      <section class="panel" id="panel-tournament">
+        <div class="card-box">
+          <h2>Royal Crown Cup Settings</h2>
+          <form id="tourneyForm" class="admin-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="tPrize">Prize Pool (USD)</label>
+                <input type="number" id="tPrize" min="0" step="100">
+                <small class="error" data-for="tPrize"></small>
+              </div>
+              <div class="field">
+                <label for="tSquads">Squads Registered</label>
+                <input type="number" id="tSquads" min="0" max="16" step="1">
+                <small class="error" data-for="tSquads"></small>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <p class="form-status" id="tourneyStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
